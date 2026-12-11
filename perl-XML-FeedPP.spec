@@ -6,12 +6,12 @@
 %define		pnam	FeedPP
 Summary:	XML::FeedPP -- Parse/write/merge/edit RSS/RDF/Atom syndication feeds
 Name:		perl-XML-FeedPP
-Version:	0.43
-Release:	3
+Version:	0.95
+Release:	1
 License:	GPL v1+ or Artistic
 Group:		Development/Languages/Perl
 Source0:	http://www.cpan.org/modules/by-module/XML/%{pdir}-%{pnam}-%{version}.tar.gz
-# Source0-md5:	f9f2876a801a02c9497194ced1b021b9
+# Source0-md5:	66a87d917cec2c4a340b2fee72c612ee
 URL:		http://search.cpan.org/dist/XML-FeedPP/
 BuildRequires:	perl-devel >= 1:5.8.0
 BuildRequires:	rpm-perlprov >= 4.1-13
@@ -44,6 +44,8 @@ rm -rf $RPM_BUILD_ROOT
 
 %{__make} pure_install \
 	DESTDIR=$RPM_BUILD_ROOT
+
+%{__rm} $RPM_BUILD_ROOT%{perl_vendorarch}/auto/XML-FeedPP/.packlist
 
 %clean
 rm -rf $RPM_BUILD_ROOT
